@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Quest Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="brand-title">Filing Our Oil of Faith 2026</h1>
+            <nav>
+                <button id="loginBtn">Login</button>
+                <button id="registerBtn">Register</button>
+            </nav>
+        </header>
+        
+        <main>
+            <section id="groups" class="hidden">
+                <h2>Your Groups</h2>
+                <div id="groupList" class="grid">
+                    <!-- Groups will be added here dynamically -->
+                </div>
+                <button id="createGroupBtn" class="btn hidden">Create New Group</button>
+            </section>
+
+            <section id="books" class="hidden">
+                <div class="section-header">
+                    <h2>Reading Progress</h2>
+                    <button id="settingsBtn" class="btn hidden" type="button">Settings</button>
+                </div>
+                <div class="book-progress">
+                    <div class="book">
+                        <h3>Book 1</h3>
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: 0%"></div>
+                        </div>
+                        <p>0% Complete</p>
+                        <div class="members-progress">
+                            <!-- Member progress will be added here -->
+                        </div>
+                    </div>
+                    <!-- More books will be added here -->
+                </div>
+            </section>
+
+            <div id="loginModal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>Login</h2>
+                    <form id="loginForm">
+                        <input type="email" placeholder="Email" required>
+                        <button type="submit" class="btn">Send Magic Link</button>
+                    </form>
+                    <p>Don't have an account? <a href="#" id="showRegister">Register</a></p>
+                </div>
+            </div>
+
+            <div id="registerModal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>Register</h2>
+                    <form id="registerForm">
+                        <input type="text" placeholder="Full Name" required>
+                        <select id="registerGroupSelect" required>
+                            <option value="" selected disabled>Select your group</option>
+                        </select>
+                        <input type="email" placeholder="Email" required>
+                        <button type="submit" class="btn">Send Magic Link</button>
+                    </form>
+                    <p>Already have an account? <a href="#" id="showLogin">Login</a></p>
+                </div>
+            </div>
+
+            <div id="adminSetupModal" class="modal hidden">
+                <div class="modal-content">
+                    <h2>Admin Setup</h2>
+                    <p>This is a one-time setup to set the main admin password on this browser.</p>
+                    <form id="adminSetupForm">
+                        <input id="adminEmail" type="email" readonly>
+                        <input type="password" id="adminSetupPassword" placeholder="Set admin password" required>
+                        <input type="password" id="adminSetupPasswordConfirm" placeholder="Confirm admin password" required>
+                        <button type="submit" class="btn">Save Admin Password</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="groupModal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>Create New Group</h2>
+                    <form id="groupForm">
+                        <input type="text" placeholder="Group Name" required>
+                        <button type="submit" class="btn">Create Group</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="settingsModal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>Group Settings</h2>
+                    <form id="settingsForm">
+                        <label>Group Name</label>
+                        <input id="groupNameInput" type="text" required>
+                        <div id="booksSettings">
+                            <!-- Book settings inputs will be added here dynamically -->
+                        </div>
+                        <button id="saveSettingsBtn" type="button" class="btn">Save Settings</button>
+                        <hr>
+                        <h3>Adjust Member Progress</h3>
+                        <label>Member</label>
+                        <select id="memberSelect">
+                            <option value="" selected disabled>Select member</option>
+                        </select>
+                        <label>Book</label>
+                        <select id="bookSelect">
+                            <option value="" selected disabled>Select book</option>
+                        </select>
+                        <label>Chapters Completed</label>
+                        <input id="memberChaptersInput" type="number" min="0">
+                        <button id="applyMemberProgressBtn" type="button" class="btn">Apply Progress</button>
+                        <hr>
+                        <button id="resetProgressBtn" type="button" class="btn">Reset All Progress In This Group</button>
+                        <button id="deleteGroupBtn" type="button" class="btn">Delete This Group</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js?v=2026-01"></script>
+</body>
+</html>
